@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Nova Forge - Developer Portal</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="assets/images/aws-logo.png" alt="AWS Logo" class="aws-logo">
+                <span class="site-title">Amazon Nova Forge</span>
+            </div>
+            <nav class="main-nav">
+                <a href="developer-guide.html">Developer guide</a>
+                <a href="sdk-reference.html">SDK reference</a>
+                <a href="demos.html">Demos</a>
+                <a href="resources.html">Resources</a>
+                <div class="search-box">
+                    <input type="search" placeholder="Search">
+                    <button type="submit">🔍</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Left Sidebar Navigation -->
+            <aside class="left-sidebar">
+                <nav class="side-nav">
+                    <h3>Developer guide home</h3>
+                    <ul>
+                        <li><a href="access-and-setup.html" class="active">Access and setup</a></li>
+                        <li><a href="pre-training.html">Pre-training and mid-training</a></li>
+                        <li><a href="supervised-fine-tuning.html">Supervised fine-tuning</a></li>
+                        <li><a href="reinforcement-learning.html">Reinforcement learning</a></li>
+                        <li><a href="responsible-ai.html">Responsible AI toolkit</a></li>
+                        <li class="expandable">
+                            <a href="features.html">Features</a>
+                        </li>
+                        <li class="expandable">
+                            <a href="sdk-reference.html">SDK reference</a>
+                        </li>
+                        <li class="expandable">
+                            <a href="demos.html">Demos</a>
+                            <ul class="sub-menu">
+                                <li><a href="demos/demo1.html">Demo title</a></li>
+                                <li><a href="demos/demo2.html">Demo title</a></li>
+                                <li><a href="demos/demo3.html">Demo title</a></li>
+                                <li><a href="demos/demo4.html">Demo title</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="resources.html" class="external">Resources ↗</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Article Content -->
+            <article class="main-article">
+                <div class="breadcrumb">
+                    <a href="index.html">Amazon Nova Forge</a> &gt;
+                    <a href="developer-guide.html">Developer guide home</a> &gt;
+                    <span>Access and setup</span>
+                </div>
+
+                <h1>Access and set up</h1>
+                <p class="intro-text">To get onboarded to Nova Forge, follow steps below:</p>
+
+                <ul class="step-list">
+                    <li>Step 1: Check prerequisites</li>
+                    <li>Step 2: Get Nova Forge documents</li>
+                    <li>Step 3: Subscribe to Nova Forge</li>
+                    <li>Step 4: Set up HyperPod infrastructure</li>
+                </ul>
+
+                <!-- Step 1 -->
+                <section id="step1" class="content-section">
+                    <h2>Step 1: Check prerequisites</h2>
+
+                    <h3>Subscribe to Nova Forge</h3>
+                    <p>To request access to the Amazon Nova Forge service, add the following tag to your console IAM role: <code>forge-subscription</code> with value <code>true</code>. After you've added this tag to your role, your console IAM role in SageMaker AI console + Model training and customization should allow you to see the service, getting information and the capabilities. You can request subscription and then manage your subscription from this page.</p>
+
+                    <div class="info-box">
+                        <p><strong>Important:</strong> The account should have permission to request subscription. The request submission should include: <code>iam:GetRole</code>, <code>iam:ListRoleTags</code> in addition to either AdministratorAccess or AmazonSageMakerFullAccess policy.</p>
+                        <p>The sign-in role should have permission to call <code>sso:ListManagedPolicies</code>, and the response tags should include <code>tag-key=forge-</code>.</p>
+                    </div>
+
+                    <h3>Other prerequisites</h3>
+                    <p>Also ensure you meet the following prerequisites are complete:</p>
+                    <ol>
+                        <li><a href="#general-prereqs">General prerequisites</a> for Amazon Nova.</li>
+                        <li>Additional steps for users: Add Restricted Instance Group (RIG) to your SageMaker HyperPod cluster to complete follow steps <a href="#">here</a></li>
+                    </ol>
+
+                    <h3>Initial SageMaker HyperPod setup</h3>
+                    <p>Follow the steps in the <a href="#">Amazon Docs SageMaker documentation</a> to connect the HyperPod CLI to your cluster. Ensure you use the nova-<code>[id_1_0].[region].aws.internal</code> HyperPod CLI. This step covers:</p>
+                    <ul>
+                        <li>Setting up IAM permissions and policies</li>
+                        <li>Configuring the SageMaker HyperPod CLI</li>
+                        <li>Creating your cluster with the necessary instance groups</li>
+                        <li>Connecting to your cluster</li>
+                    </ul>
+                    <p><strong>Verification:</strong> After completing the setup, confirm you can successfully non-hyperpod-connect-cluster and access your cluster.</p>
+                </section>
+
+                <!-- Step 2 -->
+                <section id="step2" class="content-section">
+                    <h2>Step 2: Getting the Nova Forge documents</h2>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>mkdir NovaForgeHyperpodCLI
+cd NovaForgeHyperpodCLI
+aws s3 sync s3://nova-forge-c7b61-2060893245l-us-east-1/v1/ ./ --recursive
+pip install -e .</code></pre>
+                    </div>
+                </section>
+
+                <!-- Step 3 -->
+                <section id="step3" class="content-section">
+                    <h2>Step 3: Subscribe to Nova Forge</h2>
+
+                    <h3>Quick summary:</h3>
+                    <ol>
+                        <li>Verify that you have administrator access to the Amazon Web Services account</li>
+                        <li>Navigate to the SageMaker AI console and request access to Nova Forge</li>
+                        <li>In your console, wait until you receive notification that your request is approved</li>
+                        <li>Tag your execution role with the <code>forge-subscription</code> tag. This tag is required to access Nova Forge features and checkpoints. Add the following tag to your execution role:</li>
+                        <ul>
+                            <li>Key: <code>forge-subscription</code></li>
+                            <li>Value: <code>true</code></li>
+                        </ul>
+                    </ol>
+
+                    <h3>Detailed guide:</h3>
+                    <p>To subscribe to Nova Forge and effectively use the customization service, an Amazon Web Services customer must have admin access to their Amazon Web Services account or have their administrator grant them admin access. This document outlines the steps required for subscribing to Nova Forge:</p>
+                    <ul>
+                        <li>Secure admin access</li>
+                        <li>Set up policies to subscribe to Nova Forge</li>
+                        <li>Subscribe to Nova Forge</li>
+                        <li>Configure customization</li>
+                        <li>Monitor the workflow</li>
+                        <li>Deploy the customized model checkpoint</li>
+                    </ul>
+
+                    <h3>Two options:</h3>
+                    <div class="two-column-layout">
+                        <div class="option-box">
+                            <h4>Option A: Simple title for this option</h4>
+                            <p>The account user must reach out to the account admin to request the following:</p>
+                            <ul>
+                                <li>Request the ListSubscriptionTags through IAM</li>
+                                <li>Add the ListSubscriptionTags and ListAllAccountRoleToGetPolicies permission through IAM</li>
+                            </ul>
+                            <a href="#" class="continue-link">Continue</a>
+                        </div>
+                        <div class="option-box">
+                            <h4>Option B: Simple title for this option</h4>
+                            <p>The account user must reach out to the account admin to request admin access to the account.</p>
+                            <p>Once admin access is granted, follow the steps below</p>
+                            <a href="#" class="continue-link">Continue</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 4 -->
+                <section id="step4" class="content-section">
+                    <h2>Step 4: Set up HyperPod infrastructure</h2>
+                    <p>Set up the necessary infrastructure by following the <a href="#">workshop instructions</a> for configuring the environment with Forge-enabled features.</p>
+                </section>
+
+                <!-- Content Moderation -->
+                <section id="content-moderation" class="content-section">
+                    <h2>Content moderation settings</h2>
+                    <p>If you need access to Nova Forge, customizable content moderation settings (CCMs) are available for Amazon Nova Lite 1.0 and the 1.0 models. CCMs allows deployment of content moderation controls to align with specific business requirements while maintaining the benefits of Nova Forge's powerful AI.</p>
+
+                    <p>For additional information on configuring and using CCMs with custom models, see the <a href="#">Responsible AI Toolkit and Content Moderation settings</a>.</p>
+                </section>
+
+                <!-- Footer Section -->
+                <footer class="page-footer">
+                    <p class="footer-placeholder">This is a footer placeholder</p>
+                    <div class="resource-sections">
+                        <div class="resource-column">
+                            <h4>📥 Resources section name</h4>
+                            <p>A list of resources</p>
+                            <p>Maybe these are clickable</p>
+                            <p>Or it can be just one card each</p>
+                        </div>
+                        <div class="resource-column">
+                            <h4>📥 Resources section name</h4>
+                            <p>A list of resources</p>
+                            <p>Maybe these are clickable</p>
+                            <p>Or it can be just one card each</p>
+                        </div>
+                        <div class="resource-column">
+                            <h4>📥 Resources section name</h4>
+                            <p>A list of resources</p>
+                            <p>Maybe these are clickable</p>
+                            <p>Or it can be just one card each</p>
+                        </div>
+                        <div class="resource-column">
+                            <h4>📥 Resources section name</h4>
+                            <p>A list of resources</p>
+                            <p>Maybe these are clickable</p>
+                            <p>Or it can be just one card each</p>
+                        </div>
+                        <div class="resource-column">
+                            <h4>📥 Resources section name</h4>
+                            <p>A list of resources</p>
+                            <p>Maybe these are clickable</p>
+                            <p>Or it can be just one card each</p>
+                        </div>
+                    </div>
+                </footer>
+            </article>
+
+            <!-- Right Sidebar - On this page -->
+            <aside class="right-sidebar">
+                <h3>On this page</h3>
+                <ul class="toc">
+                    <li><a href="#step1">Step 1: Check prerequisites</a></li>
+                    <li><a href="#step2">Step 2: Get the Nova Forge documents</a></li>
+                    <li><a href="#step3">Step 3: Subscribe to Nova Forge</a></li>
+                    <li><a href="#step4">Step 4: Set up HyperPod infrastructure</a></li>
+                    <li><a href="#content-moderation">Content moderation settings</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

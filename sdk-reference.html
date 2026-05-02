@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDK Reference - Amazon Nova Forge</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="assets/images/aws-logo.png" alt="AWS Logo" class="aws-logo">
+                <span class="site-title">Amazon Nova Forge</span>
+            </div>
+            <nav class="main-nav">
+                <a href="developer-guide.html">Developer guide</a>
+                <a href="sdk-reference.html" class="active">SDK reference</a>
+                <a href="demos.html">Demos</a>
+                <a href="resources.html">Resources</a>
+                <div class="search-box">
+                    <input type="search" placeholder="Search">
+                    <button type="submit">🔍</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <aside class="left-sidebar">
+                <nav class="side-nav">
+                    <h3>SDK Reference</h3>
+                    <ul>
+                        <li><a href="#installation">Installation</a></li>
+                        <li><a href="#client">Client Configuration</a></li>
+                        <li><a href="#training">Training APIs</a></li>
+                        <li><a href="#checkpoints">Checkpoint Management</a></li>
+                        <li><a href="#deployment">Deployment APIs</a></li>
+                        <li><a href="#monitoring">Monitoring & Logging</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <article class="main-article">
+                <h1>SDK Reference</h1>
+                <p class="intro-text">Complete API reference for the Nova Forge SDK. Use these APIs to programmatically manage training jobs, checkpoints, and deployments.</p>
+
+                <section id="installation" class="content-section">
+                    <h2>Installation</h2>
+
+                    <h3>Python SDK</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">bash</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>pip install nova-forge-sdk</code></pre>
+                    </div>
+
+                    <h3>From Source</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">bash</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>git clone https://github.com/aws/nova-forge-sdk.git
+cd nova-forge-sdk
+pip install -e .</code></pre>
+                    </div>
+                </section>
+
+                <section id="client" class="content-section">
+                    <h2>Client Configuration</h2>
+
+                    <h3>Initialize the Client</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>from nova_forge import ForgeClient
+
+# Initialize with default configuration
+client = ForgeClient()
+
+# Initialize with custom configuration
+client = ForgeClient(
+    region='us-east-1',
+    profile='my-aws-profile',
+    endpoint_url='https://custom-endpoint.amazonaws.com'
+)</code></pre>
+                    </div>
+
+                    <h3>Authentication</h3>
+                    <p>The SDK uses AWS credentials from your environment. Ensure you have:</p>
+                    <ul>
+                        <li>AWS credentials configured via <code>aws configure</code></li>
+                        <li>IAM role with Nova Forge permissions</li>
+                        <li>Required tag: <code>forge-subscription=true</code></li>
+                    </ul>
+                </section>
+
+                <section id="training" class="content-section">
+                    <h2>Training APIs</h2>
+
+                    <h3>Create Training Job</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>training_job = client.create_training_job(
+    job_name='my-training-job',
+    training_type='supervised-fine-tuning',
+    base_model='nova-lite-1.0',
+    dataset_s3_uri='s3://my-bucket/training-data/',
+    output_s3_uri='s3://my-bucket/output/',
+    hyperparameters={
+        'learning_rate': 5e-5,
+        'batch_size': 32,
+        'epochs': 3,
+        'warmup_steps': 500
+    },
+    compute_config={
+        'instance_type': 'ml.p4d.24xlarge',
+        'instance_count': 4,
+        'volume_size_gb': 500
+    },
+    tags={'project': 'my-project', 'team': 'ml-team'}
+)
+
+print(f"Training job created: {training_job.job_name}")
+print(f"Status: {training_job.status}")</code></pre>
+                    </div>
+
+                    <h3>Monitor Training Job</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code># Get job status
+job = client.describe_training_job('my-training-job')
+print(f"Status: {job.status}")
+print(f"Progress: {job.progress}%")
+
+# Get training metrics
+metrics = client.get_training_metrics('my-training-job')
+print(f"Loss: {metrics.train_loss}")
+print(f"Accuracy: {metrics.accuracy}")
+
+# Wait for completion
+client.wait_for_training_completion('my-training-job')</code></pre>
+                    </div>
+
+                    <h3>Stop Training Job</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>client.stop_training_job('my-training-job')</code></pre>
+                    </div>
+                </section>
+
+                <section id="checkpoints" class="content-section">
+                    <h2>Checkpoint Management</h2>
+
+                    <h3>List Checkpoints</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>checkpoints = client.list_checkpoints(job_name='my-training-job')
+
+for checkpoint in checkpoints:
+    print(f"Checkpoint: {checkpoint.name}")
+    print(f"Step: {checkpoint.step}")
+    print(f"Loss: {checkpoint.metrics.loss}")</code></pre>
+                    </div>
+
+                    <h3>Download Checkpoint</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>client.download_checkpoint(
+    checkpoint_id='checkpoint-12345',
+    local_path='./checkpoints/my-model'
+)</code></pre>
+                    </div>
+
+                    <h3>Resume from Checkpoint</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>training_job = client.create_training_job(
+    job_name='resumed-training-job',
+    training_type='supervised-fine-tuning',
+    checkpoint_id='checkpoint-12345',  # Resume from this checkpoint
+    dataset_s3_uri='s3://my-bucket/training-data/',
+    # ... other parameters
+)</code></pre>
+                    </div>
+                </section>
+
+                <section id="deployment" class="content-section">
+                    <h2>Deployment APIs</h2>
+
+                    <h3>Deploy Model</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>endpoint = client.deploy_model(
+    endpoint_name='my-model-endpoint',
+    checkpoint_id='checkpoint-12345',
+    instance_type='ml.g5.2xlarge',
+    instance_count=2,
+    enable_autoscaling=True,
+    min_instances=1,
+    max_instances=10
+)
+
+print(f"Endpoint URL: {endpoint.url}")</code></pre>
+                    </div>
+
+                    <h3>Invoke Endpoint</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>response = client.invoke_endpoint(
+    endpoint_name='my-model-endpoint',
+    input_text='What is Amazon Nova Forge?',
+    parameters={
+        'max_tokens': 512,
+        'temperature': 0.7,
+        'top_p': 0.9
+    }
+)
+
+print(response.output_text)</code></pre>
+                    </div>
+
+                    <h3>Delete Endpoint</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>client.delete_endpoint('my-model-endpoint')</code></pre>
+                    </div>
+                </section>
+
+                <section id="monitoring" class="content-section">
+                    <h2>Monitoring & Logging</h2>
+
+                    <h3>Get Training Logs</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>logs = client.get_training_logs(
+    job_name='my-training-job',
+    start_time='2024-01-01T00:00:00Z',
+    end_time='2024-01-02T00:00:00Z'
+)
+
+for log in logs:
+    print(log.message)</code></pre>
+                    </div>
+
+                    <h3>Stream Logs in Real-time</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>for log in client.stream_training_logs('my-training-job'):
+    print(log.message)</code></pre>
+                    </div>
+
+                    <h3>Get CloudWatch Metrics</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <span class="language-tag">python</span>
+                            <button class="copy-button">📋</button>
+                        </div>
+                        <pre><code>metrics = client.get_cloudwatch_metrics(
+    job_name='my-training-job',
+    metric_names=['TrainingLoss', 'ValidationAccuracy'],
+    start_time='2024-01-01T00:00:00Z',
+    end_time='2024-01-02T00:00:00Z'
+)
+
+for metric in metrics:
+    print(f"{metric.name}: {metric.value}")</code></pre>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h2>Additional Resources</h2>
+                    <ul>
+                        <li><a href="#">Complete API Documentation</a></li>
+                        <li><a href="#">Python SDK GitHub Repository</a></li>
+                        <li><a href="#">SDK Changelog</a></li>
+                        <li><a href="demos.html">Code Examples and Demos</a></li>
+                    </ul>
+                </section>
+            </article>
+
+            <aside class="right-sidebar">
+                <h3>On this page</h3>
+                <ul class="toc">
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#client">Client Configuration</a></li>
+                    <li><a href="#training">Training APIs</a></li>
+                    <li><a href="#checkpoints">Checkpoints</a></li>
+                    <li><a href="#deployment">Deployment</a></li>
+                    <li><a href="#monitoring">Monitoring</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

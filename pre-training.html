@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-training and Mid-training - Amazon Nova Forge</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="assets/images/aws-logo.png" alt="AWS Logo" class="aws-logo">
+                <span class="site-title">Amazon Nova Forge</span>
+            </div>
+            <nav class="main-nav">
+                <a href="developer-guide.html">Developer guide</a>
+                <a href="sdk-reference.html">SDK reference</a>
+                <a href="demos.html">Demos</a>
+                <a href="resources.html">Resources</a>
+                <div class="search-box">
+                    <input type="search" placeholder="Search">
+                    <button type="submit">🔍</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <aside class="left-sidebar">
+                <nav class="side-nav">
+                    <h3>Developer guide home</h3>
+                    <ul>
+                        <li><a href="index.html">Access and setup</a></li>
+                        <li><a href="pre-training.html" class="active">Pre-training and mid-training</a></li>
+                        <li><a href="supervised-fine-tuning.html">Supervised fine-tuning</a></li>
+                        <li><a href="reinforcement-learning.html">Reinforcement learning</a></li>
+                        <li><a href="responsible-ai.html">Responsible AI toolkit</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <article class="main-article">
+                <div class="breadcrumb">
+                    <a href="index.html">Amazon Nova Forge</a> &gt;
+                    <a href="developer-guide.html">Developer guide home</a> &gt;
+                    <span>Pre-training and mid-training</span>
+                </div>
+
+                <h1>Pre-training and Mid-training</h1>
+                <p class="intro-text">Train foundation models from scratch or continue training from existing checkpoints with your own data.</p>
+
+                <section class="content-section">
+                    <h2>Overview</h2>
+                    <p>Pre-training and mid-training are powerful approaches for building custom foundation models. Pre-training involves training a model from randomly initialized weights, while mid-training continues training from an existing checkpoint.</p>
+
+                    <h3>When to Use Pre-training</h3>
+                    <ul>
+                        <li>Building proprietary models for your organization</li>
+                        <li>Training on highly specialized or domain-specific data</li>
+                        <li>Requires large amounts of unlabeled data and compute resources</li>
+                    </ul>
+
+                    <h3>When to Use Mid-training</h3>
+                    <ul>
+                        <li>Adapting an existing model to a new domain</li>
+                        <li>Incorporating new data into an existing model</li>
+                        <li>More efficient than pre-training from scratch</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h2>Data Preparation</h2>
+                    <p><strong>Placeholder:</strong> Details on data format, preprocessing, and dataset requirements will be added here.</p>
+
+                    <h3>Dataset Format</h3>
+                    <p>Training data should be formatted as...</p>
+
+                    <h3>Data Quality</h3>
+                    <p>Best practices for data quality and preprocessing...</p>
+                </section>
+
+                <section class="content-section">
+                    <h2>Configuration</h2>
+                    <p><strong>Placeholder:</strong> Training configuration options and hyperparameters will be documented here.</p>
+                </section>
+
+                <section class="content-section">
+                    <h2>Running Training Jobs</h2>
+                    <p><strong>Placeholder:</strong> Step-by-step instructions for launching and monitoring training jobs will be added.</p>
+                </section>
+
+                <section class="content-section">
+                    <h2>Next Steps</h2>
+                    <ul>
+                        <li><a href="supervised-fine-tuning.html">Supervised Fine-tuning →</a></li>
+                        <li><a href="demos.html">View Examples and Demos →</a></li>
+                        <li><a href="sdk-reference.html">API Reference →</a></li>
+                    </ul>
+                </section>
+            </article>
+
+            <aside class="right-sidebar">
+                <h3>On this page</h3>
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#data-prep">Data Preparation</a></li>
+                    <li><a href="#config">Configuration</a></li>
+                    <li><a href="#running">Running Training</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

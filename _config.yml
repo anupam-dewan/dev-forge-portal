@@ -1,0 +1,56 @@
+# GitHub Pages Configuration for Amazon Nova Forge Developer Portal
+
+title: Amazon Nova Forge Developer Portal
+description: The official developer portal for Amazon Nova Forge - train, fine-tune, and deploy custom AI models
+url: "https://aws.github.io"
+baseurl: "/nova-forge"
+
+# Theme
+theme: null
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Collections
+collections:
+  docs:
+    output: true
+    permalink: /:collection/:name
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+
+# Exclude from processing
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .gitignore
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# SEO
+tagline: Official Nova Forge Developer Documentation
+author:
+  name: Amazon Web Services
+  email: aws-ml-docs@amazon.com
+
+social:
+  name: Amazon Web Services
+  links:
+    - https://twitter.com/AWSMachineLearning
+    - https://github.com/aws
+
+# Analytics (placeholder)
+# google_analytics: UA-XXXXXXXX-X
